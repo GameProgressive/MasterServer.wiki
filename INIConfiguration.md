@@ -3,6 +3,8 @@ The MasterServer looks for a `MasterServer.ini` in the same folder where the Mas
 ## Loading a Modules
 The section `[Modules]` handle the module loading.
 
+The modules MUST be placed in the same directory where the MasterServer is launcher otherwise they won't be loaded.
+
 The value is the number of the module that should be loaded.
 
 **WARNING:** The number starts at 0. Like arrays.
