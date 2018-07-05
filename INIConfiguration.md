@@ -31,6 +31,7 @@ Server | DefaultIP | A string | The default IP the server will bind | localhost 
 Each section of the module name is the Module name defined at the loading poing.
 
 Each module could have their own Option, see their reference for more information. This are the generic option that will be used in all the modules.
+
 Option | Values | Description | Default Value
 --- | --- | --- | ---
 Port | A number between 1 and 65535 | The port that the module should use to bind it | <Invalid Port>
