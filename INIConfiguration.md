@@ -1,21 +1,17 @@
-The MasterServer looks for a `MasterServer.ini` in the same folder where the MasterServer is executed.
+The MasterServer looks for a configuration file called `MasterServer.ini` in the same folder where MasterServer is executed.
 
 ## Loading a Modules
-The section `[Modules]` handle the module loading.
+The section `[Modules]` is specified to module loading.
 
-The modules MUST be placed in the same directory where the MasterServer is launcher otherwise they won't be loaded.
+The modules **MUST** be placed in the same directory where the MasterServer is launched otherwise they won't be loaded.
 
 The value is the number of the module that should be loaded.
 
-**WARNING:** The number starts at 0. Like arrays.
+**WARNING:** The number starts at 0, like C arrays. If you try to put the same number one module could be ignored.
 
-**WARNING2:** Don't try to put the same numbers otherwise there could be unexcepted behaviour.
-
-**NOTE:** The autocompletion of the name is already done for the platforms, in Windows at appends `.dll` at the end of the file, in all the other system, it appends `lib` at the beginnig and `.so` at the ends of the file.
-
+**NOTE:** There is no need to write the extension name, it will be appended when the module is loading by MasterServer automaticly
 
 Example: `0=PlayerSpy`. In this case, MasterServer will load PlayerSpy as the first module.
-
 
 ## MasterServer Options
 Section | Option | Values | Description | Defalut Value
@@ -32,10 +28,12 @@ Server | DefaultIP | A string | The default IP the server will bind | localhost 
 ## Modules Options
 Each section of the module name is the Module name defined at the loading poing.
 
-Each module could have their own Option, see their reference for more information. This are the generic option that will be used in all the modules.
+Each module could have their own Option, see the reference of the modules for more information. The following table contains the name of the generic configuration that will be loaded for every module.
 
 Option | Values | Description | Default Value
 --- | --- | --- | ---
-Port | A number between 1 and 65535 | The port that the module should use to bind it | <Invalid Port>
+Port | A number between 1 and 65535 | The port that the module should use to bind it | The default port specified by the server
 BindIP | A string | The IP that the module should use to bind | Server's DefaultIP
-DisableMySQL | 1 or 0 | If the value is 0, the module will not perform a connection to the Database | 0
+DisableMySQL | 1 or 0 | If the value is 0, MasterServer will not start a connection to the Database for that module| 0
+
+**NOTE:** The same configuration used for the database could be used as well for each module, the [Database] section is used for the default values.
